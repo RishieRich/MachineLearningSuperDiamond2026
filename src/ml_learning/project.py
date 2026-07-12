@@ -19,7 +19,5 @@ def load_dataset(filename: str, root: Path | None = None) -> pd.DataFrame:
     project_root = root or find_project_root()
     path = project_root / "data" / filename
     if not path.exists():
-        raise FileNotFoundError(
-            f"Missing {path}. Run: python scripts/generate_datasets.py"
-        )
+        raise FileNotFoundError(f"Missing dataset: {path}")
     return pd.read_csv(path)

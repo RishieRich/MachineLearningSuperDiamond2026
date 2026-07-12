@@ -30,47 +30,20 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-python scripts/generate_datasets.py
 python -m ipykernel install --user --name ml-super-diamond-2026 --display-name "Python (ML Super Diamond 2026)"
 jupyter lab
 ```
 
 On macOS or Linux, activate with `source .venv/bin/activate`.
 
-## Run and verify
-
-Regenerate the deterministic CSV files:
-
-```powershell
-python scripts/generate_datasets.py
-```
-
-Rebuild notebook source files after changing `scripts/build_notebooks.py`:
-
-```powershell
-python scripts/build_notebooks.py
-```
-
-Execute every notebook in place:
-
-```powershell
-python scripts/run_notebooks.py
-```
-
-Run the package and dataset smoke checks:
-
-```powershell
-python -m unittest discover -s tests -v
-```
+Open `jupyter lab`, enter any numbered notebook folder, and run the cells from top to bottom. The required sample CSV files are already included in `data/`.
 
 ## Project layout
 
 ```text
 data/                  Deterministic sample CSV datasets
 notebooks/             One focused learning notebook per algorithm
-scripts/               Dataset, notebook-build, and execution utilities
 src/ml_learning/       Shared loading, evaluation, and plotting helpers
-tests/                 Fast smoke tests
 requirements.txt       Fully pinned learning environment
 ```
 
